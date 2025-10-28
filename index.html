@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Compras Coletivas - Cotação Consolidada</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="container">
+    <h1>Compras Coletivas — Cotação Consolidada</h1>
+
+    <label>Insira dados (JSON): pedidos, cotações, fretes. Veja exemplo:</label>
+    <textarea id="input" placeholder='{"pedidos":[...],"cotacoes":[...],"frete":200}'></textarea>
+
+    <div class="btn-row">
+      <button id="process">Processar</button>
+      <button id="sample">Carregar Exemplo</button>
+      <button id="clear">Limpar</button>
+    </div>
+
+    <div id="output"></div>
+
+    <details style="margin-top:12px"><summary>README</summary>
+      <div>
+        <p>Entradas: pedidos por item (associados), cotações fornecedores (item,preco,frete,prazo, peso, minPedido), frete global.</p>
+        <p>Regras: melhor total (preço+freteRateado+penalidade por prazo), desconto progressivo por volume, rateio de frete por peso.</p>
+        <p>Invariantes: total rateado == frete global; desconto ≤ subtotal.</p>
+      </div>
+    </details>
+
+  </div>
+  <footer>Desenvolvido por: [Davi Jefferson Chiquetti e Marcus André Geacomo Demarchi]</footer>
+<script src="script.js"></script>
+</body>
+</html>
